@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人因工坊 · 工程心理学学习助手</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="top">
+<a class="brand" href="#chat"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#163e56"/><path d="M5 20Q20 0 35 20Q20 40 5 20Z" stroke="#ebfaff" stroke-width="2" fill="none"/><circle cx="20" cy="20" r="6" fill="#7de3c6"/><circle cx="22" cy="18" r="2" fill="white"/></svg>人因工坊</a>
+<nav id="nav"><a href="#chat">学习对话</a><a href="#library">知识卡片</a><a href="#lab">注意实验室</a></nav>
+<button id="reset">＋ 新对话</button><button id="menu" aria-expanded="false" aria-controls="nav">菜单</button>
+</div></header>
+<main id="chat">
+<div id="welcome">
+<div class="hero">
+<div class="kicker"><i></i> 工程心理学 · W01–W10</div>
+<h1>今天想弄懂什么？</h1><p>从一个生活场景出发，分清概念，试着用它解释设计。</p>
+<svg class="eye" viewBox="0 0 370 192" aria-hidden="true">
+<defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" fill="none" stroke="#a5c8d9" stroke-width=".7"/></pattern>
+<radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="mask"><rect width="370" height="192" fill="url(#fade)"/></mask>
+<linearGradient id="iris" x2=".8" y2="1"><stop stop-color="#90efd5"/><stop offset="1" stop-color="#4ab3ba"/></linearGradient>
+</defs>
+<rect width="370" height="192" fill="url(#grid)" mask="url(#mask)"/>
+<g stroke="#7eacbf" fill="none"><circle cx="190" cy="96" r="78" stroke-dasharray="2 5"/><circle cx="190" cy="96" r="61"/><path d="M190 8V184M46 96H344" stroke-dasharray="4 4"/>
+<path d="M84 59V42H101M278 42H295V59M84 133V150H101M278 150H295V133" stroke="#24546b" stroke-width="2"/></g>
+<path d="M88 96Q190 -6 292 96Q190 198 88 96Z" fill="#fbfeff" stroke="#20516a" stroke-width="2.5"/>
+<circle cx="190" cy="96" r="44" fill="url(#iris)" stroke="#286581" stroke-width="1.5"/>
+<circle cx="190" cy="96" r="36" fill="none" stroke="#1b606f" stroke-width="8" stroke-dasharray="1 3"/>
+<circle cx="190" cy="96" r="25" fill="#173f58"/><circle cx="201" cy="84" r="7" fill="#fff"/>
+<path d="M40 138L114 85 190 96 263 71 330 45" stroke="#338e94" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+<g fill="#fff" stroke="#278382" stroke-width="2"><circle cx="40" cy="138" r="4"/><circle cx="114" cy="85" r="5"/><circle cx="263" cy="71" r="4"/><circle cx="330" cy="45" r="5"/></g>
+<circle cx="190" cy="96" r="5" fill="#96efd3"/><circle cx="330" cy="45" r="12" fill="none" stroke="#4eb6a1"/>
+</svg></div>
+<div class="line"><b>试试这些问题</b><div id="topics"></div></div>
+<div id="tasks"></div>
+</div>
+<div id="log" role="log" aria-label="对话记录" aria-live="polite"></div>
+<div id="dock">
+<form id="f"><textarea id="q" rows="2" maxlength="8000" aria-label="工程心理学问题" placeholder="输入你的问题，或描述一个让你困惑的场景…"></textarea>
+<div class="line"><span class="small" id="tip">Enter 发送　 Shift + Enter 换行</span><button class="primary" id="send">发送 <svg viewBox="0 0 20 20" width="18" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></form>
+<div class="small privacy">课程服务器会记录对话，请勿输入姓名、学号、联系方式或密钥。AI 回答请对照课件核实。</div>
+</div></main>
+<main hidden id="library">
+<div class="kicker">W01–W10　/　课程资料</div><div class="line"><h1>知识卡片</h1><a href="report.html" class="week">两轮评估 ↗</a></div>
+<p>先读图，想一想，再展开概念和出处。插画为自拟情境，页码按 PDF 首页起算。</p>
+<input type="search" id="search" aria-label="检索知识卡" placeholder="试试「变化盲」「判断标准」或 W09"><p id="found" role="status"></p><div id="cards"></div>
+</main>
+<dialog id="viewer" aria-labelledby="viewTitle"><div class="line"><b id="viewTitle"></b><button id="closePic">关闭 ✕</button></div><img id="viewPic" alt=""><p id="viewText"></p><div class="line"><button id="backPic">← 上一张</button><button id="nextPic">下一张 →</button></div></dialog>
+<main hidden id="lab">
+<div class="kicker">W05　/　SEEV 交互演示</div><h1>手机响了，目光会去哪？</h1>
+<p>先猜一猜。如果道路本身没变，看路时间的占比还会下降吗？</p>
+<section class="panel"><div class="line"><b>预测凝视时间占比</b><div><button id="off">静默</button><button id="on">响起</button></div></div>
+<div id="bars" aria-live="polite"></div>
+<div id="explain"></div>
+<div id="sliders"></div>
+<p class="small">教学简化模型，四项等权。各区得分为 max(0, S − EF + EX + V)，占比为该区得分除以总分。仅供比较条件，不代表实测眼动或事件发现概率。</p>
+<button class="primary" id="discuss">带着结果去提问 ↗</button></section>
+<div id="labsource"></div>
+</main>
+<script src="config.js"></script><script src="cards.js"></script><script src="skill.js"></script><script src="agent.js"></script><script src="chat.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>
